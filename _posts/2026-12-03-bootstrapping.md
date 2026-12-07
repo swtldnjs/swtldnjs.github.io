@@ -11,6 +11,10 @@ CFA Level 1 Fixed Income을 공부하며 Par Curve, Spot Curve, Forward Curve의
 
 ---
 
+> 📎 **실습 파일:** [ust-bootstrapping.xlsx 다운로드](/assets/files/ust-bootstrapping.xlsx)
+> Curve 시트(발표 만기 9개 요약)와 Bootstrap 시트(0.5년 간격 60줄)로 구성되어 있습니다.
+{: .prompt-info }
+
 ## 1. 한눈에 보는 결론
 
 - 금리가 만기에 따라 **오르는 구간**에서는 **Par < Spot < Forward**, **내리는 구간**에서는 **Par > Spot > Forward** 순서가 나타납니다.
