@@ -25,19 +25,19 @@ CFA Level 1 Fixed Income을 공부하며 Par Curve, Spot Curve, Forward Curve의
 
 ### 2-1. Par 수익률이란
 
-Par 수익률(par yield)은 채권의 모든 현금흐름을 하나의 금리로 할인했을 때, 그 합이 액면가(par value)와 같아지게 하는 금리입니다. 즉, 가격이 액면가와 같은 채권(par bond)의 만기수익률(YTM)입니다. 이 Par 수익률을 만기별로 이은 것이 Par curve입니다.
+Par 수익률(par yield)은 채권의 모든 현금흐름을 **하나**의 금리로 할인했을 때, 그 합이 액면가(par value)와 같아지게 하는 금리입니다. 이 Par 수익률을 만기별로 이은 것이 Par curve입니다.
 
-미국채처럼 쿠폰을 반기마다 주는 채권의 가격은 다음과 같이 쓸 수 있습니다.
+미국채는 1년 이하 단기채(T-bill)는 할인채로, 중·장기채(T-note, T-bond)는 6개월마다 이자를 지급하는 반기(semiannual) 이표채로 구분됩니다. 미국 재무부의 Par curve는 모든 만기를 반기 이표채 기준으로 맞춰 발표하기 때문에, 이 글에서도 같은 기준으로 계산했습니다.
 
 $$
-P = \sum_{k=1}^{n} \frac{\frac{c}{2}F}{\left(1+\frac{y}{2}\right)^{k}} + \frac{F}{\left(1+\frac{y}{2}\right)^{n}}, \qquad n = 2T
+P = \sum_{k=1}^{n} \frac{\frac{C}{2}F}{\left(1+\frac{Y}{2}\right)^{k}} + \frac{F}{\left(1+\frac{Y}{2}\right)^{n}}, \qquad n = 2T
 $$
 
-- $$P$$: 가격, $$F$$: 액면가(face value)
-- $$c$$: 연 쿠폰 금리(coupon rate), $$y$$: 연 만기수익률(YTM)
+- $$P$$: 가격(Price), $$F$$: 액면가(Face Value)
+- $$C$$: 연 쿠폰 금리(Coupon Rate), $$Y$$: 연 만기수익률(YTM)
 - $$T$$: 만기(년), $$n$$: 쿠폰 지급 횟수
 
-Par 채권은 $$P = F$$인 채권이고, 이 조건은 $$y = c$$일 때만 성립합니다. 즉, Par 수익률은 그 채권의 YTM이면서 쿠폰 금리이기도 합니다. 쿠폰 금리가 YTM보다 높으면 가격이 액면가보다 비싸지고(premium), 낮으면 싸집니다(discount).
+$$P = F$$는 $$Y = C$$일 때만 성립합니다. 즉, Par 수익률은 그 채권의 YTM이면서 쿠폰 금리입니다. 하지만 쿠폰 금리는 발행 때 고정되고 YTM은 시장금리를 따라 움직이기 때문에, 시간이 지나며 쿠폰 금리가 YTM보다 높으면 가격이 액면가보다 비싼 프리미엄(premium) 채권, 낮으면 액면가보다 싼 디스카운트(discount) 채권이 됩니다.
 
 ### 2-2. 예시: 2년 Par 채권
 
