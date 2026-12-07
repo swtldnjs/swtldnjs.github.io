@@ -61,8 +61,11 @@ $$
 
 미국 재무부 홈페이지의 Daily Treasury Par Yield Curve Rates에서 2026년 데이터를 CSV로 받아 Excel Power Query로 불러왔습니다. 이 글에서는 2026년 12월 2일 값을 사용했습니다.
 
+{% comment %}
 ![재무부 Par 수익률 데이터](/assets/img/posts/ust-bootstrapping/treasury-data.png){: w="800" .shadow }
 _Power Query로 불러온 재무부 Par 수익률 (2026년)_
+
+{% endcomment %}
 
 | 6M | 1Y | 2Y | 3Y | 5Y | 7Y | 10Y | 20Y | 30Y |
 |---|---|---|---|---|---|---|---|---|
