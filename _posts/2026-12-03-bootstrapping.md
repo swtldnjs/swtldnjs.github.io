@@ -131,7 +131,7 @@ $$
 부트스트래핑은 짧은 만기의 DF부터 구하고, 이미 구한 DF를 이용해 다음 만기의 DF를 푸는 방법입니다. 액면가를 1로 두면, Par 채권은 가격이 1이므로 다음 식이 성립합니다.
 
 $$
-1 = \underbrace{\frac{c}{2}\sum_{k=1}^{n-1} DF_{t_k}}_{\text{이미 구한 DF로 할인한 쿠폰들}} + \underbrace{\left(1 + \frac{c}{2}\right) DF_{t_n}}_{\text{마지막 쿠폰 + 원금}}
+1 = \underbrace{\frac{c}{2}\sum_{k=1}^{n-1} DF_{t_k}}_{\text{이전 DF로 할인한 쿠폰의 합}} + \underbrace{\left(1 + \frac{c}{2}\right)}_{\text{마지막 쿠폰 + 원금}} DF_{t_n}
 $$
 
 따라서,
