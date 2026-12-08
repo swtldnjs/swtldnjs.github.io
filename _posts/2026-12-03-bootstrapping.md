@@ -30,11 +30,11 @@ Par rate는 채권의 모든 현금흐름을 **하나**의 금리로 할인했�
 미국채는 1년 이하 단기채(T-bill)는 할인채로, 중·장기채(T-note, T-bond)는 6개월마다 이자를 지급하는 반기(semiannual) 이표채로 구분됩니다. 미국 재무부의 Par curve는 모든 만기를 반기 이표채 기준으로 맞춰 발표하기 때문에, 이 글에서도 같은 기준으로 계산했습니다.
 
 $$
-P = \sum_{k=1}^{n} \frac{\frac{C \cdot F}{2}}{\left(1+\frac{Y}{2}\right)^{k}} + \frac{F}{\left(1+\frac{Y}{2}\right)^{n}}, \qquad n = 2T
+P = \sum_{k=1}^{n} \frac{\frac{cF}{2}}{\left(1+\frac{y}{2}\right)^{k}} + \frac{F}{\left(1+\frac{y}{2}\right)^{n}}, \qquad n = 2T
 $$
 
 - $$P$$: 현재가치(Present Value), $$F$$: 액면가(Face Value)
-- $$C$$: 연 쿠폰 금리(Coupon Rate), $$Y$$: 연 만기수익률(YTM)
+- $$c$$: 연 쿠폰 금리(Coupon Rate), $$y$$: 연 만기수익률(YTM)
 - $$T$$: 만기(년), $$n$$: 쿠폰 지급 횟수
 
 $$P = F$$는 $$Y = C$$일 때만 성립합니다. 즉, Par Rate은 그 채권의 YTM이면서 쿠폰 금리입니다. 하지만 쿠폰 금리는 발행 때 고정되고 YTM은 시장금리를 따라 움직이기 때문에, 시간이 지나며 쿠폰 금리가 YTM보다 높으면 가격이 액면가보다 비싼 프리미엄(premium) 채권, 낮으면 액면가보다 싼 할인(discount) 채권이 됩니다.
@@ -119,7 +119,7 @@ $$
 ## 4: 할인계수(DF)와 부트스트래핑(Bootstrapping)
 
 ### 4-1: Discount Factor(DF)란?
-DF는 $$t$$년 뒤에 받는 1달러의 현재가치입니다. 그 만기의 Spot Rate $$z_t$$로 한 번에 할인한 값이므로, DF를 알면 Spot Rate도 구할 수 있습니다.
+DF는 $$t$$년 뒤에 받는 1달러의 현재가치입니다. 그 만기의 Spot Rate, $$z_t$$로 한 번에 할인한 값이므로, DF를 알면 Spot Rate도 구할 수 있습니다.
 
 $$
 DF_t = \frac{1}{(1 + z_t/2)^{2t}}
@@ -131,10 +131,10 @@ $$
 부트스트래핑은 짧은 만기의 DF부터 구하고, 이미 구한 DF를 이용해 다음 만기의 DF를 푸는 방법입니다. 액면가를 1로 두면, Par 채권은 가격이 1이므로 다음 식이 성립합니다.
 
 $$
-1 = \frac{c}{2}\sum_{k=1}^{n-1} DF_{t_k} + \left(1 + \frac{c}{2}\right) DF_{t_n}
+1 = \underbrace{\frac{c}{2}\sum_{k=1}^{n-1} DF_{t_k}}_{\text{이미 구한 DF로 할인한 쿠폰들}} + \underbrace{\left(1 + \frac{c}{2}\right) DF_{t_n}}_{\text{마지막 쿠폰 + 원금}}
 $$
 
-앞 만기의 DF는 이미 알고 있으므로, 모르는 값은 마지막 $$DF_{t_n}$$ 하나뿐입니다.
+따라서,
 
 $$
 DF_{t_n} = \frac{1 - \frac{c}{2}\sum_{k=1}^{n-1} DF_{t_k}}{1 + \frac{c}{2}}
