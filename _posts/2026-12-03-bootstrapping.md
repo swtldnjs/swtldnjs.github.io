@@ -239,11 +239,17 @@ $$
 
 ### 6-2. 예시
 $$
-F_{1,1} = Spot으로
+F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right]
 $$
 
 $$
-F_{1,1} = DF로
+F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{0.04865}{2}\right)^{4}}{\left(1 + \frac{0.04722}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] = 0.05008
+$$
+
+DF로 계산해도 같은 값이 나옵니다.
+
+$$
+F_{1,1} = 2\left[\left(\frac{DF_1}{DF_2}\right)^{\frac{1}{2}} - 1\right] = 2\left[\left(\frac{0.95440}{0.90834}\right)^{\frac{1}{2}} - 1\right] = 5.008\%
 $$
 
 ## 7. 세 곡선의 결과
