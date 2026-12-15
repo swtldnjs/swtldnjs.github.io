@@ -243,7 +243,7 @@ F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \fr
 $$
 
 $$
-F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{0.04865}{2}\right)^{4}}{\left(1 + \frac{0.04722}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] = 0.05008
+F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] = 5.008\%
 $$
 
 DF로 계산해도 같은 값이 나옵니다.
