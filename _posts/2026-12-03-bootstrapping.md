@@ -255,5 +255,7 @@ $$
 ## 7. 세 곡선의 결과
 
 ### 7-1. 결과 비교
+![Par, Spot, Forward Curve](/assets/img/posts/ust-bootstrapping/Par_Spot_Forward_Curve.png){: w="800" .shadow }
+_2026년 12월 2일 미국채 Par · Spot · Forward Curve (Forward는 구간이 끝나는 만기에 표시)_
 
 ### 7-2. 한계와 다음 단계
