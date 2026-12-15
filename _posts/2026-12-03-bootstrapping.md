@@ -124,7 +124,7 @@ $$
 DF는 $$t$$년 뒤에 받는 1달러의 현재가치입니다. 그 만기의 Spot Rate $$S_t$$로 한 번에 할인한 값이므로, DF를 알면 Spot Rate도 구할 수 있습니다.
 
 $$
-DF_t = \frac{1}{(1 + S_t/2)^{2t}}
+DF_t = \frac{1}{(1 + \frac{S_t}/{2})^{2t}}
 $$
 
 문제는 시장에서 보이는 것이 Spot Rate가 아니라 Par Rate라는 점입니다. 그래서 Par Rate에서 DF를 먼저 뽑아내야 하고, 이때 쓰는 방법이 부트스트래핑입니다.
@@ -229,7 +229,7 @@ $$
 F_{i,j} = 2\left[\left(\frac{\left(1 + \frac{S_{i+j}}{2}\right)^{2(i+j)}}{\left(1 + \frac{S_i}{2}\right)^{2i}}\right)^{\frac{1}{2j}} - 1\right]
 $$
 
-4-1에서 DF와 Spot Rate의 관계 $$DF_t = \frac{1}{(1 + S_t/2)^{2t}}$$를 이용하면, 위 식의 분자와 분모는 각각 $$\frac{1}{DF_{i+j}}$$, $$\frac{1}{DF_i}$$가 됩니다.
+4-1에서 DF와 Spot Rate의 관계 $$DF_t = \frac{1}{(1 + \frac{S_t}/{2})^{2t}}$$를 이용하면, 위 식의 분자와 분모는 각각 $$\frac{1}{DF_{i+j}}$$, $$\frac{1}{DF_i}$$가 됩니다.
 
 $$
 F_{i,j} = 2\left[\left(\frac{DF_i}{DF_{i+j}}\right)^{\frac{1}{2j}} - 1\right]
