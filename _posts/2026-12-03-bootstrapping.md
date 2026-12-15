@@ -209,19 +209,21 @@ $$
 ## 6. Forward Curve
 
 ### 6-1. Forward Rate(선도이자율)란?
-Forward Rate는 미래의 특정 시점($$i$$년)부터 일정 기간($$j$$년) 동안 적용될 금리를 오늘의 Spot Rate로부터 계산한 값이며, 관행적으로 $$F_{i,j}$$로 나타내거나 $$iyjy$$로 나타내기도 합니다.
+Forward Rate는 미래의 특정 시점($$i$$년)부터 일정 기간($$j$$년) 동안 적용될 금리를 오늘의 Spot Rate로부터 계산한 값이며, 관행적으로 $$F_{i,j}$$로 나타내거나 iyjy로 나타내기도 합니다.
 
 $$i+j$$년 동안 Spot Rate로 한 번에 투자한 결과와, $$i$$년 Spot Rate로 투자한 뒤 Forward Rate로 이어서 투자한 결과는 같아야 합니다.
 
 $$
-\left(1 + \frac{S_{i+j}}{2}\right)^{2(i+j)} = \left(1 + \frac{S_i}{2}\right)^{2i} \left(1 + \frac{F_{i,j}}{2}\right)^{2j}
+(1 + S_{i+j})^{i+j} = (1 + S_i)^{i} (1 + F_{i,j})^{j}
 $$
 
 따라서,
 
 $$
-F_{i,j} = 2\left[\left(\frac{\left(1 + \frac{S_{i+j}}{2}\right)^{2(i+j)}}{\left(1 + \frac{S_i}{2}\right)^{2i}}\right)^{\frac{1}{2j}} - 1\right]
+F_{i,j} = \left(\frac{(1 + S_{i+j})^{i+j}}{(1 + S_i)^{i}}\right)^{\frac{1}{j}} - 1
 $$
+
+이 글의 금리는 반기 복리 기준이므로, 실제 계산에서는 $$(1 + S)$$를 $$\left(1 + \frac{S}{2}\right)^{2}$$로 바꿔 사용했습니다.
 
 DF와 Spot Rate의 관계 $$DF_t = \frac{1}{(1 + S_t/2)^{2t}}$$를 이용하면, 위 식의 분자와 분모는 각각 $$\frac{1}{DF_{i+j}}$$, $$\frac{1}{DF_i}$$가 됩니다.
 
