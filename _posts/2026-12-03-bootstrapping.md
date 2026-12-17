@@ -43,7 +43,7 @@ $$P=F$$가 되기 위해선 $$y=c$$ 가 성립해야 하므로 현재가치와 �
 
 미국 재무부 홈페이지의 Daily Treasury Par Yield Curve Rates에서 2026년 데이터를 CSV로 받아 Excel Power Query로 불러왔습니다. 이 글에서는 2026년 12월 2일 값을 사용했습니다.
 
-![재무부 Par Rate 데이터](/assets/img/posts/ust-bootstrapping/treasury-data.png){: w="800" .shadow }
+![재무부 Par Rate 데이터](/assets/img/posts/ust-bootstrapping/treasury-data.png){: w="600" .shadow }
 _Power Query로 불러온 재무부 Par Rate (2026년)_
 
 | 6M | 1Y | **2Y** | 3Y | 5Y | 7Y | 10Y | 20Y | 30Y |
@@ -93,9 +93,9 @@ $$
 Y(t) = Y_{lo} + (Y_{hi} - Y_{lo}) \times \frac{t - t_{lo}}{t_{hi} - t_{lo}}
 $$
 
-- $$t$$: 구하려는 만기 (예: 1.5년)
-- $$t_{lo}, t_{hi}$$: $$t$$를 양옆에서 감싸는 아는 만기 (예: 1년, 2년)
-- $$Y_{lo}, Y_{hi}$$: 그 두 만기의 수익률 (예: 4.72%, 4.86%)
+- $$t$$: 구하려는 만기
+- $$t_{lo}, t_{hi}$$: $$t$$를 기준으로 가까운 만기, 더 먼 만기
+- $$Y_{lo}, Y_{hi}$$: 두 만기의 수익률
 
 ### 3-2. 예시: 1.5년 Par Rate 구하기
 
@@ -107,7 +107,7 @@ $$
 
 1.5년은 1년과 2년의 정가운데이므로, 1.5년 Par Rate도 두 수익률의 정가운데인 4.79%가 됩니다.
 
-재무부는 Par Rate를 만들 때 직선 보간이 아닌, 최근 발행된 국채들로 Forward 금리를 구한 뒤 이를 매끄럽게 잇는 monotone convex 보간 방식을 사용합니다. 이 글에서는 계산이 간단한 직선 보간으로 빈 만기를 채웠고, 이 값은 4장에서 할인계수(DF)를 구할 때 쓰입니다.
+재무부는 Par Rate를 만들 때 직선 보간이 아닌, 최근 발행된 국채들로 Forward 금리를 구한 뒤 이를 매끄럽게 잇는 monotone convex 보간 방식을 사용하지만 빠른 이해를 위해 다음장에서 직선 보간으로 빈 만기의 Par Rate을 채워 DF를 구하는 방법을 사용하겠습니다.
 
 
 {% comment %}
