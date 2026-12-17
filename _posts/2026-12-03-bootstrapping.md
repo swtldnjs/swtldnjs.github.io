@@ -271,6 +271,3 @@ Rate | 6M Spot | 0.5y0.5y | 1y1y | 2y1y | 3y2y | 5y2y | 7y3y | 10y10y | 20y10y |
 _2026년 12월 2일 미국채 Par · Spot · Forward Curve (Forward는 구간이 끝나는 만기에 표시)_
 
 
-
-### 7-2. 한계와 다음 단계
-
