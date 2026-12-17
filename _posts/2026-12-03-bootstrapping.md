@@ -43,18 +43,15 @@ $$P=F$$가 되기 위해선 $$y=c$$ 가 성립해야 하므로 현재가치와 �
 
 미국 재무부 홈페이지의 Daily Treasury Par Yield Curve Rates에서 2026년 데이터를 CSV로 받아 Excel Power Query로 불러왔습니다. 이 글에서는 2026년 12월 2일 값을 사용했습니다.
 
-{% comment %}
 ![재무부 Par Rate 데이터](/assets/img/posts/ust-bootstrapping/treasury-data.png){: w="800" .shadow }
 _Power Query로 불러온 재무부 Par Rate (2026년)_
-
-{% endcomment %}
 
 | 6M | 1Y | **2Y** | 3Y | 5Y | 7Y | 10Y | 20Y | 30Y |
 |---|---|---|---|---|---|---|---|---|
 | 4.52% | 4.72% | **4.86%** | 4.88% | 4.91% | 4.98% | 5.07% | 5.46% | 5.42% |
 {: style="width: auto; min-width: auto; margin: 0 auto;"}
 
-Par Rate가 4.86%, 액면가가 100이고 반기 쿠폰 2.43이 0.5년마다 지급되는 2년 만기 채권의 현재가치는 이 수식으로 나타낼 수 있습니다.
+Par Rate가 4.86%이므로 반기 쿠폰은 2.43이 되고, 액면가가 100인 0.5년마다 지급되는 2년 만기 채권의 현재가치는 다음 수식으로 나타낼 수 있습니다.
 
 $$
 100 = \frac{2.43}{1.0243} + \frac{2.43}{1.0243^{2}} + \frac{2.43}{1.0243^{3}} + \frac{102.43}{1.0243^{4}}
