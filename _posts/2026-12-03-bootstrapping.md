@@ -191,7 +191,7 @@ $$
 Par Rate는 하나의 이표채에서 모든 현금흐름을 하나의 금리로 할인하지만, Spot Rate는 각 시점의 현금흐름을 그 시점에 해당하는 각각의 금리로 할인합니다. 
 
 $$
-DF_t = \frac{1}{(1 + \frac{S_t}{2})^{2t}} \qquad S_{t} = 2\left(DF_{t}^{-\frac{1}{2t}} - 1\right)
+DF_t = \frac{1}{(1 + \frac{S_t}{2})^{2t}}, \qquad S_{t} = 2\left(DF_{t}^{-\frac{1}{2t}} - 1\right)
 $$
 
 바로 이 Spot Rate을 구하기 위해 4장에서 Bootstrapping을 사용하며 DF를 먼저 찾아냈습니다.
@@ -251,8 +251,7 @@ $$
 
 $$
 \begin{aligned}
-F_{1,1} &= 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
-&= 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
+F_{1,1} &= 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] = 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
 &= 5.008\%
 \end{aligned}
 $$
