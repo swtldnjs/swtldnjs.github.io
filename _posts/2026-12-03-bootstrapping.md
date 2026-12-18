@@ -248,12 +248,13 @@ $$
 따라서 Forward Rate는 DF 두 개만으로도 계산할 수 있습니다.
 
 ### 6-2. 예시
-$$
-F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right]
-$$
 
 $$
-F_{1,1} = 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] = 5.008\%
+\begin{aligned}
+F_{1,1} &= 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
+&= 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
+&= 5.008\%
+\end{aligned}
 $$
 
 DF로 계산해도 같은 값이 나옵니다.
