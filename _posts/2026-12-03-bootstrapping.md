@@ -17,15 +17,15 @@ CFA Level 1 Fixed Income을 공부하며 Par Curve, Spot Curve, Forward Curve의
 
 ## 1. 한눈에 보는 결론
 
-- **Bootstrapping**은 Par Rate에서 Spot Rate을 구하기 위해 만기별 **DF(할인계수)**를 짧은 만기부터 하나씩 풀어내는 방법입니다.
-- Spot Rate과 DF의 관계를 이용해 **두 개의 DF**로도 Forward Rate을 계산할 수 있습니다.
+- **Bootstrapping**은 Par Rate에서 Spot Rate를 구하기 위해 만기별 **DF(할인계수)**를 짧은 만기부터 하나씩 풀어내는 방법입니다.
+- Spot Rate과 DF의 관계를 이용해 **두 개의 DF**로도 Forward Rate를 계산할 수 있습니다.
 - 만기가 길어질수록 수익률이 높아지는 Curve를 그려 **Par < Spot < Forward** 가 성립하지만, 30년에는 관계가 역전되었습니다.
 
 ## 2. Par Curve: 재무부가 발표하는 출발점
 
 ### 2-1. Par Rate란?
 
-Par Rate는 채권의 모든 현금흐름을 **하나**의 금리로 할인한 합 곧 채권의 현재가치가 액면가(par value)와 같아지게 하는 금리입니다. 이 Par Rate를 만기별로 이은 것이 Par Curve입니다.
+Par Rate는 채권의 모든 현금흐름을 **하나**의 금리로 할인한 값의 합, 곧 채권의 현재가치가 액면가(par value)와 같아지게 하는 금리입니다. 이 Par Rate를 만기별로 이은 것이 Par Curve입니다.
 
 미국채의 1년 이하 단기채(T-bill)는 쿠폰 없이 액면가보다 싸게 발행되는 무이표채로, 중·장기채(T-note, T-bond)는 6개월마다 이자를 지급하는 반기(semiannual) 이표채로 구분됩니다. 미국 재무부의 Par Curve는 모든 만기를 반기 이표채 기준으로 맞춰 발표하기 때문에, 아래 글에서는 모두 반기 기준으로 나타냈습니다. 다음은 이표채를 설명하는 식입니다.
 
@@ -57,7 +57,7 @@ $$
 100 = \frac{2.43}{1.0243} + \frac{2.43}{1.0243^{2}} + \frac{2.43}{1.0243^{3}} + \frac{102.43}{1.0243^{4}}
 $$
 
-| $$k$$ | $$T$$ | $$c\timesF%$$ | $$(1+\frac{y}{2})^k$$ | $$P_k$$ |
+| $$k$$ | $$t$ | $$c\timesF%$$ | $$(1+\frac{y}{2})^k$$ | $$P_k$$ |
 |---|---|---|---|---|
 |1| 0.5 | 2.43 | $$1.0243^{1}$$ | 2.372 |
 |2| 1 | 2.43 | $$1.0243^{2}$$ | 2.316 |
@@ -106,14 +106,7 @@ $$
 
 1.5년은 1년과 2년의 정가운데이므로, 1.5년 Par Rate도 두 수익률의 정가운데인 4.79%가 됩니다.
 
-재무부는 Par Rate를 만들 때 직선 보간이 아닌, 최근 발행된 국채들로 Forward 금리를 구한 뒤 이를 매끄럽게 잇는 monotone convex 보간 방식을 사용하지만 빠른 이해를 위해 다음장에서 직선 보간으로 빈 만기의 Par Rate을 채워 DF를 구하는 방법을 사용하겠습니다.
-
-
-{% comment %}
-
-출처: U.S. Department of the Treasury, [Treasury Yield Curve Methodology](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology)
-
-{% endcomment %}
+재무부는 Par Rate를 만들 때 직선 보간이 아닌, 최근 발행된 국채들로 Forward 금리를 구한 뒤 이를 매끄럽게 잇는 monotone convex 보간 방식을 사용하지만 빠른 이해를 위해 다음장에서 직선 보간으로 빈 만기의 Par Rate를 채워 DF를 구하는 방법을 사용하겠습니다.
 
 ## 4. DF(할인계수)와 Bootstrapping(부트스트래핑)
 
@@ -127,7 +120,7 @@ $$
 문제는 시장에서 보이는 것이 Spot Rate가 아니라 Par Rate라는 점입니다. 그래서 Par Rate에서 DF를 먼저 계산해야 하고, 이때 쓰는 방법이 바로 Bootstrapping입니다.
 
 ### 4-2. Bootstrapping
-Bootstrapping은 짧은 만기의 DF부터 구하고, 이미 구한 DF를 이용해 다음 만기의 DF를 푸는 Recursion(재귀)의 방법입니다. 액면가를 1일 때, Par 채권의 가격 역시 1이므로 다음 식이 성립합니다. (여기서부턴 $$c$$를 쿠폰 금리가 아닌 쿠폰액으로 정의하겠습니다.)
+Bootstrapping은 짧은 만기의 DF부터 구하고, 이미 구한 DF를 이용해 다음 만기의 DF를 푸는 Recursion(재귀)의 방법입니다. 액면가를 1로 두면, Par 채권의 가격 역시 1이므로 다음 식이 성립합니다. (여기서부턴 $$c$$를 쿠폰 금리가 아닌 쿠폰액으로 정의하겠습니다.)
 
 $$
 1 = \underbrace{\frac{c}{2}\left(DF_{0.5} + DF_{1} + \cdots + DF_{T-0.5}\right)}_{\text{만기 전 쿠폰의 현재가치}} + \underbrace{\left(1 + \frac{c}{2}\right)}_{\text{원금+마지막 쿠폰}}DF_{T}
@@ -139,7 +132,7 @@ $$
 DF_{T} = \frac{1 - \frac{c}{2}\left(DF_{0.5} + DF_{1} + \cdots + DF_{T-0.5}\right)}{1 + \frac{c}{2}}
 $$
 
-Recall, 
+앞에서 구한 Par Rate를 가져옵니다, 
 
 | $$T$$ | Par Rate | $$c/2$$ |
 | --- | --- | --- |
@@ -195,7 +188,7 @@ $$
 DF_t = \frac{1}{(1 + \frac{S_t}{2})^{2t}}, \qquad S_{t} = 2\left(DF_{t}^{-\frac{1}{2t}} - 1\right)
 $$
 
-바로 이 Spot Rate을 구하기 위해 4장에서 Bootstrapping을 사용하며 DF를 먼저 찾아냈습니다.
+바로 이 Spot Rate를 구하기 위해 4장에서 Bootstrapping을 사용하며 DF를 먼저 찾아냈습니다.
 
 ### 5-2. 예시
 
@@ -252,7 +245,7 @@ $$
 
 $$
 \begin{aligned}
-F_{1,1} &= 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] = 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
+F_{1,1} &= 2\left[\left(\frac{\left(1 + \frac{S_{2}}{2}\right)^{4}}{\left(1 + \frac{S_1}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\= 2\left[\left(\frac{\left(1 + \frac{4.865\%}{2}\right)^{4}}{\left(1 + \frac{4.722\%}{2}\right)^{2}}\right)^{\frac{1}{2}} - 1\right] \\
 &= 5.008\%
 \end{aligned}
 $$
@@ -280,7 +273,7 @@ $$
 ![Par, Spot, Forward Curve](/assets/img/posts/ust-bootstrapping/Par_Spot_Forward_Curve.png){: w="800" .shadow }
 _2026년 12월 2일 미국채 Par · Spot · Forward Curve **(Forward는 구간이 끝나는 만기에 표시)**_
 
-채권의 Par은 만기가 0~20년 구간에는 만기 리스크에 따라 수익률이 올라가면서 Par < Spot < Forward 의 관계와 함께 정상적인 시장흐름을 보여줍니다. 하지만 20년 이후 Par Rate가 5.46%에서 5.42%로 소폭 낮아지면서 Forward는 Par과 Spot보다 낮아졌습니다. 미국채에서 20년물 수익률이 30년물보다 높은 현상은 2020년 20년물 발행 재개 이후 자주 나타나며, 연금 기관과 같은 투자자의 장기 30년물 수요가 원인으로 거론됩니다.
+Par Rate는 만기가 0~20년 구간에는 만기 리스크에 따라 수익률이 올라가면서 Par < Spot < Forward 의 관계와 함께 정상적인 시장흐름을 보여줍니다. 하지만 20년 이후 Par Rate가 5.46%에서 5.42%로 소폭 낮아지면서 Forward는 Par과 Spot보다 낮아졌습니다. 미국채에서 20년물 수익률이 30년물보다 높은 현상은 2020년 20년물 발행 재개 이후 자주 나타나며, 연금 기관과 같은 투자자의 장기 30년물 수요가 원인으로 거론됩니다.
 
 ## 참고 자료
 - U.S. Department of the Treasury, [Treasury Yield Curve Methodology](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology)
