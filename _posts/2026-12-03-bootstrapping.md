@@ -277,8 +277,12 @@ $$
 |Forward| 4.520% | 4.925% | **5.008%** | 4.923% | 4.961% | 5.190% | 5.345% | 6.203% | 5.217% |
 {: style="width: auto; min-width: auto; margin: 0 auto;"}
 
-
-
 ![Par, Spot, Forward Curve](/assets/img/posts/ust-bootstrapping/Par_Spot_Forward_Curve.png){: w="800" .shadow }
 _2026년 12월 2일 미국채 Par · Spot · Forward Curve **(Forward는 구간이 끝나는 만기에 표시)**_
 
+채권의 Par은 만기가 0~20년 구간에는 만기 리스크에 따라 수익률이 올라가면서 Par < Spot < Forward 의 관계와 함께 정상적인 시장흐름을 보여줍니다. 하지만 20년 이후 Par Rate가 5.46%에서 5.42%로 소폭 낮아지면서 Forward는 Par과 Spot보다 낮아졌습니다. 미국채에서 20년물 수익률이 30년물보다 높은 현상은 2020년 20년물 발행 재개 이후 자주 나타나며, 연금 기관과 같은 투자자의 장기 30년물 수요가 원인으로 거론됩니다.
+
+## 참고 자료
+- U.S. Department of the Treasury, [Treasury Yield Curve Methodology](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology)
+- Plotly, [Yield Curves: A Complete Guide](https://plotly.com/blog/yield-curve-guide/)
+- Footnote Reader, [Why Does the 20-Year Treasury Yield More Than the 30-Year?](https://footnotereader.net/en/articles/treasury-20-year-30-year-yield-2026-10/)
